@@ -1,0 +1,13 @@
+{
+  "name": "NutriLife",
+  "description": "Seu companheiro de saúde e nutrição para uma vida vital e equilibrada, com foco em alimentos brasileiros e planos personalizados.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "AI Meal Planning",
+    "Track Nutrition",
+    "Progress Visualization"
+  ]
+}

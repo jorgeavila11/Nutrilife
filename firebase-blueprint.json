@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User biometric data and health goals",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "age": { "type": "number" },
+        "height": { "type": "number" },
+        "weight": { "type": "number" },
+        "sex": { "type": "string", "enum": ["M", "F"] },
+        "calorieGoal": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "calorieGoal"]
+    },
+    "MealLog": {
+      "title": "Meal Log",
+      "description": "A recorded meal consumed by a user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "kcal": { "type": "number" },
+        "mealType": { "type": "string", "enum": ["breakfast", "snack", "lunch", "dinner", "supper"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "kcal", "timestamp"]
+    },
+    "ShoppingItem": {
+      "title": "Shopping List Item",
+      "description": "An item in the user's shopping list",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "qty": { "type": "number" },
+        "unit": { "type": "string" },
+        "checked": { "type": "boolean" }
+      },
+      "required": ["userId", "name", "checked"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Stores user profile and biometric settings"
+    },
+    "/users/{userId}/mealLogs/{logId}": {
+      "schema": "MealLog",
+      "description": "User's daily meal logs"
+    },
+    "/users/{userId}/shoppingList/{itemId}": {
+      "schema": "ShoppingItem",
+      "description": "User's personal shopping list"
+    }
+  }
+}
